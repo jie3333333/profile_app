@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'profile_card.dart';
+import 'pages/profile_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,39 +11,13 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Profile App',
-      theme: ThemeData(primarySwatch: Colors.blue),
-      home: const ProfilePage(),
+      title: 'Profile Demo',
       debugShowCheckedModeBanner: false,
-    );
-  }
-}
-
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("My Profile"),
+      theme: ThemeData(
+        primarySwatch: Colors.teal, 
+        useMaterial3: true,
       ),
-      body: const SingleChildScrollView(
-        child: Column(
-          children: [
-            ProfileCard(
-              imagePath: "assets/images/photo.png",
-              name: "Kok Hao",
-              description: "Mobile Development Student",
-            ),
-            ProfileCard(
-              imagePath: "assets/images/photo2.png",
-              name: "Zhang Rui Jie",
-              description: "Computer Science Student",
-            ),
-          ],
-        ),
-      ),
+      home: const ProfilePage(),
     );
   }
 }
